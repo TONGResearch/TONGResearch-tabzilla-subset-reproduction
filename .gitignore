@@ -1,0 +1,38 @@
+# Python environments and generated files
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/.ruff_cache/
+/build/
+/dist/
+
+# Local data, model weights, and logs
+/.cache/
+/data/raw/
+/data/processed/
+/data/cache/
+/checkpoints/
+/models/weights/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.bin
+*.log
+
+# Credentials and editor state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

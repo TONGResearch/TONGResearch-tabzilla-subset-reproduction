@@ -12,8 +12,9 @@ This file records who did what in this repository. It is updated whenever the di
 
 ## Done with AI assistance
 
-- **Codex** drafted the Stage 1 planning documents and the first source checks.
-- **Claude** reviewed the Stage 1 files before the first commit and applied the review fixes. In later stages it drafts code and English text; the author reviews, runs, and edits these drafts.
+- **Codex** drafted the Stage 1 planning documents and the first source checks. From Stage 2 it drafts inspection scripts for the original result artifacts and cross-checks Claude's drafts against their cited sources.
+- **Claude** reviewed the Stage 1 files before the first commit and applied the review fixes. From Stage 2 it drafts the protocol audit, code and English text, proposes options with reasons for research decisions, and cross-checks Codex's drafts.
+- In every stage, the author reviews, runs, and edits these drafts. Disagreements between the two drafts are settled by the author.
 - **Doubao** drafted the project's acceptance standards and audits the plan against them.
 
 ## Numbers

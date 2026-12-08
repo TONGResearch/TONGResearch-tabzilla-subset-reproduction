@@ -1,0 +1,85 @@
+{
+  "created": "2026-12-07T12:20:55+0800",
+  "python": "3.10.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "nvidia_smi": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 621.01",
+  "checks": {
+    "upstream_revision": {
+      "status": "ok",
+      "detail": {
+        "path": "/home/asus/src/tabzilla",
+        "rev": "dd2f32cee8c404b30f61efa55577572c6680ab99"
+      },
+      "seconds": 0.0
+    },
+    "torch_gpu": {
+      "status": "ok",
+      "detail": {
+        "torch": "1.13.1+cu117",
+        "cuda": "11.7",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "capability": [
+          8,
+          9
+        ],
+        "arch_list": [
+          "sm_37",
+          "sm_50",
+          "sm_60",
+          "sm_70",
+          "sm_75",
+          "sm_80",
+          "sm_86"
+        ],
+        "grad_finite": true
+      },
+      "seconds": 2.51
+    },
+    "xgboost_gpu_hist": {
+      "status": "ok",
+      "detail": {
+        "xgboost": "1.7.6",
+        "train_accuracy": 1.0
+      },
+      "seconds": 0.81
+    },
+    "catboost_gpu": {
+      "status": "ok",
+      "detail": {
+        "catboost": "1.2",
+        "train_accuracy": 1.0
+      },
+      "seconds": 0.81
+    },
+    "lightgbm_cpu": {
+      "status": "ok",
+      "detail": {
+        "lightgbm": "4.0.0",
+        "train_accuracy": 0.9916666666666667
+      },
+      "seconds": 0.13
+    },
+    "rtdl_import": {
+      "status": "ok",
+      "detail": {
+        "rtdl": "0.0.13"
+      },
+      "seconds": 0.0
+    },
+    "tabpfn_api": {
+      "status": "ok",
+      "detail": {
+        "tabpfn": "0.1.8"
+      },
+      "seconds": 0.01
+    },
+    "tabpfn_gpu_fit": {
+      "status": "ok",
+      "detail": {
+        "train_accuracy": 1.0
+      },
+      "seconds": 0.5
+    }
+  },
+  "all_ok": true
+}

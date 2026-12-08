@@ -7,6 +7,8 @@ __pycache__/
 /.ruff_cache/
 /build/
 /dist/
+# CatBoost writes training logs here by default
+catboost_info/
 
 # Local data, model weights, and logs
 /.cache/

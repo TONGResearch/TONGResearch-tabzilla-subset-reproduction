@@ -1,0 +1,33 @@
+# Audit row names refer to docs/protocol-audit.md.
+upstream_commit: dd2f32cee8c404b30f61efa55577572c6680ab99  # Audit: code reference
+replay_training_seeds: [1, 2]  # Stage 4 decision. Search uses upstream training defaults.
+search:
+  experiment_time_limit: 36000  # Audit: Search budget, per algorithm and dataset
+  trial_time_limit: 7200  # Audit: Search budget, checked between folds
+  n_random_trials: 30  # Audit: Search budget, trial 0 plus 29 random trials
+  n_opt_trials: 0  # Audit: Metrics, random sampling only
+  hparam_seed: 0  # Audit: Search budget
+  early_stopping_rounds: 20  # Audit: Epochs and boosting rounds
+  subset_rows: -1  # Audit: Data splits and TabPFN subsampling (B3)
+  subset_features: -1  # Audit: TabPFN subsampling (B3), upstream GPU preset
+  subset_rows_method: random  # Pinned GPU preset, inactive when subset_rows is -1
+  subset_features_method: random  # Pinned GPU preset, inactive when subset_features is -1
+  subset_random_seed: 0  # Audit: TabPFN subsampling (B3), pinned parser default
+  gpu_ids: [0]  # Audit: Hardware path, local single-device run
+  data_parallel: true  # Pinned CPU and GPU presets, one configured device
+  batch_size: 128  # Pinned CPU and GPU presets
+  val_batch_size: 256  # Pinned CPU and GPU presets
+  logging_period: 100  # Pinned CPU and GPU presets
+  scale_numerical_features: Quantile  # Pinned CPU and GPU presets
+  write_predictions: false  # Pinned parser default, keep per-fold scores and timers
+models:
+  # Audit: Epochs and boosting rounds, Hardware path, Recommended comparison target
+  XGBoost: {use_gpu: true, epochs: 100}
+  CatBoost: {use_gpu: true, epochs: 100}
+  LightGBM: {use_gpu: false, epochs: 500}
+  rtdl_FTTransformer: {use_gpu: true, epochs: 100}
+  MLP: {use_gpu: true, epochs: 100}
+secondary_models:
+  # Audit: TabPFN subsampling, version and checkpoint (B3). Explicit secondary track.
+  # One default fit per fold since the pinned wrapper has no hyperparameters to search.
+  TabPFNModel: {use_gpu: true, epochs: 100, n_random_trials: 1}

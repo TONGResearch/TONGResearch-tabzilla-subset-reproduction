@@ -1,6 +1,6 @@
 # Task Selection Rule
 
-Fixed on 2026-12-06 (UTC+08:00), before any task was selected and before any accuracy or log-loss value, published or local, was read. The rule uses only task identifiers, the coverage of the published result file, and OpenML size metadata. A script in Stage 4 applies it and writes the selection manifest; the manifest is not edited by hand.
+Fixed on 2026-12-06 (UTC+08:00), before any task was selected. The rule uses only task identifiers, the trial labels in the published result file, and OpenML size metadata. No accuracy, log-loss or rank value enters it: the script that applies it reads four label columns of the result file and no metric column. A script in Stage 4 applies it and writes the selection manifest; the manifest is not edited by hand.
 
 ## Rule
 

@@ -1,0 +1,152 @@
+[
+  {
+    "task_id": 10,
+    "model": "XGBoost",
+    "status": "above threshold (unexplained)",
+    "reference": 0.8442857142857143,
+    "local": 0.7895238095238095,
+    "checks": {
+      "published_copies_per_fold": {
+        "3": 10
+      },
+      "identical_trials": 121,
+      "compared_trials": 300,
+      "local_with_published_choice": 0.8166666666666667,
+      "published_tie_range": [
+        0.8104761904761905,
+        0.8709523809523809
+      ],
+      "published_tied_folds": 8,
+      "local_tie_range": [
+        0.7623809523809524,
+        0.8647619047619048
+      ],
+      "local_tied_folds": 9
+    }
+  },
+  {
+    "task_id": 10,
+    "model": "CatBoost",
+    "status": "above threshold (unexplained)",
+    "reference": 0.8095238095238095,
+    "local": 0.7761904761904762,
+    "checks": {
+      "published_copies_per_fold": {
+        "3": 10
+      },
+      "identical_trials": 85,
+      "compared_trials": 300,
+      "local_with_published_choice": 0.7961904761904762,
+      "published_tie_range": [
+        0.7757142857142857,
+        0.8366666666666667
+      ],
+      "published_tied_folds": 9,
+      "local_tie_range": [
+        0.7423809523809524,
+        0.8295238095238096
+      ],
+      "local_tied_folds": 9
+    }
+  },
+  {
+    "task_id": 50,
+    "model": "CatBoost",
+    "status": "above threshold (unexplained)",
+    "reference": 0.8331034482758621,
+    "local": 0.8029885057471264,
+    "checks": {
+      "published_copies_per_fold": {
+        "3": 10
+      },
+      "identical_trials": 46,
+      "compared_trials": 300,
+      "local_with_published_choice": 0.7960919540229885,
+      "published_tie_range": [
+        0.8128735632183908,
+        0.8502298850574712
+      ],
+      "published_tied_folds": 8,
+      "local_tie_range": [
+        0.7960919540229885,
+        0.8302298850574712
+      ],
+      "local_tied_folds": 7
+    }
+  },
+  {
+    "task_id": 50,
+    "model": "LightGBM",
+    "status": "above threshold (unexplained)",
+    "reference": 0.7964367816091954,
+    "local": 0.8165517241379311,
+    "checks": {
+      "published_copies_per_fold": {
+        "1": 10
+      },
+      "identical_trials": 299,
+      "compared_trials": 300,
+      "local_with_published_choice": 0.7964367816091954,
+      "published_tie_range": [
+        0.7624137931034483,
+        0.8267816091954023
+      ],
+      "published_tied_folds": 8,
+      "local_tie_range": [
+        0.7624137931034483,
+        0.8267816091954023
+      ],
+      "local_tied_folds": 8
+    }
+  },
+  {
+    "task_id": 53,
+    "model": "XGBoost",
+    "status": "above threshold (unexplained)",
+    "reference": 0.7446778711484594,
+    "local": 0.7612464985994398,
+    "checks": {
+      "published_copies_per_fold": {
+        "1": 10
+      },
+      "identical_trials": 51,
+      "compared_trials": 300,
+      "local_with_published_choice": 0.7600700280112045,
+      "published_tie_range": [
+        0.7435014005602241,
+        0.7552941176470588
+      ],
+      "published_tied_folds": 5,
+      "local_tie_range": [
+        0.7612464985994398,
+        0.7612464985994398
+      ],
+      "local_tied_folds": 1
+    }
+  },
+  {
+    "task_id": 3797,
+    "model": "LightGBM",
+    "status": "above threshold (unexplained)",
+    "reference": 0.9420689655172414,
+    "local": 0.9177961019490255,
+    "checks": {
+      "published_copies_per_fold": {
+        "1": 10
+      },
+      "identical_trials": 123,
+      "compared_trials": 300,
+      "local_with_published_choice": 0.9083808095952024,
+      "published_tie_range": [
+        0.9343028485757122,
+        0.9515592203898051
+      ],
+      "published_tied_folds": 7,
+      "local_tie_range": [
+        0.916071964017991,
+        0.9247001499250375
+      ],
+      "local_tied_folds": 8
+    }
+  }
+]

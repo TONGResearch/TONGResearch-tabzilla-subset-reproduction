@@ -3,7 +3,8 @@
 Run inside WSL with the environment built by env/setup_wsl.sh:
     ~/.venvs/tabzilla-repro/bin/python scripts/env/check_env.py --upstream ~/src/tabzilla
 
-Each check runs on its own and records "ok" or the error text, so one failure does not hide the others.
+Each library check runs in a fresh Python process to isolate native dependencies.
+The report records "ok" or the error text for each check.
 Writes results/raw/env/env-check.json. The data are random numbers; no benchmark data is read.
 """
 
@@ -13,6 +14,7 @@ import json
 import platform
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
 from pathlib import Path
@@ -114,21 +116,46 @@ def upstream(path):
     return {"path": str(path), "rev": rev}
 
 
+LIBRARY_CHECKS = {
+    "torch_gpu": torch_gpu,
+    "xgboost_gpu_hist": xgboost_gpu,
+    "catboost_gpu": catboost_gpu,
+    "lightgbm_cpu": lightgbm_cpu,
+    "rtdl_import": rtdl_import,
+    "tabpfn_api": tabpfn_api,
+    "tabpfn_gpu_fit": tabpfn_gpu,
+}
+
+
+def isolated_check(name):
+    with tempfile.TemporaryDirectory(prefix="tabzilla-env-") as directory:
+        output = Path(directory) / "check.json"
+        child = subprocess.run(
+            [sys.executable, "-B", str(Path(__file__).resolve()), "--run-check", name, "--output", str(output)],
+            cwd=directory, capture_output=True, text=True, errors="replace",
+        )
+        if child.returncode:
+            diagnostics = "\n".join(part.strip() for part in (child.stdout, child.stderr) if part.strip())
+            raise RuntimeError(f"{name} process exited {child.returncode}\n{diagnostics}")
+        return json.loads(output.read_text(encoding="utf-8"))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--upstream", type=Path, required=True, help="clone of naszilla/tabzilla made by setup_wsl.sh")
+    ap.add_argument("--upstream", type=Path, help="clone of naszilla/tabzilla made by setup_wsl.sh")
     ap.add_argument("--output", type=Path, default=REPO / "results/raw/env/env-check.json")
+    ap.add_argument("--run-check", choices=LIBRARY_CHECKS, help=argparse.SUPPRESS)
     args = ap.parse_args()
+    if args.run_check:
+        args.output.write_text(json.dumps(LIBRARY_CHECKS[args.run_check]()) + "\n", encoding="utf-8")
+        return 0
+    if args.upstream is None:
+        ap.error("--upstream is required")
 
     results = {}
     check(results, "upstream_revision", lambda: upstream(args.upstream))
-    check(results, "torch_gpu", torch_gpu)
-    check(results, "xgboost_gpu_hist", xgboost_gpu)
-    check(results, "catboost_gpu", catboost_gpu)
-    check(results, "lightgbm_cpu", lightgbm_cpu)
-    check(results, "rtdl_import", rtdl_import)
-    check(results, "tabpfn_api", tabpfn_api)
-    check(results, "tabpfn_gpu_fit", tabpfn_gpu)  # first use may download the model checkpoint
+    for name in LIBRARY_CHECKS:
+        check(results, name, lambda: isolated_check(name))
 
     report = {
         "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

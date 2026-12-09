@@ -15,7 +15,7 @@ Stage 3 builds the environment chosen in the [environment plan](../environment-p
 Commands, run by the author inside WSL from the repository root:
 
 ```bash
-sudo apt-get update && sudo apt-get install -y python3.10-venv git
+sudo apt-get update && sudo apt-get install -y python3.10-venv git libgomp1
 bash env/setup_wsl.sh
 ~/.venvs/tabzilla-repro/bin/python scripts/env/check_env.py --upstream ~/src/tabzilla
 ```
@@ -51,3 +51,8 @@ The upstream unit tests named in the README use five datasets bundled with the u
 Each problem met while running the commands above is recorded here with the error text, and in [upstream notes](../upstream-notes.md) if it is an upstream defect.
 
 1. **TabPFN checkpoint download, 2026-12-07.** The first `check_env.py` run failed at `tabpfn_gpu_fit` with `_pickle.UnpicklingError: invalid load key, '\x0a'`. The 225,093-byte file tabpfn saved as its checkpoint was an HTML page. tabpfn 0.1.8 downloads the checkpoint from the `main` branch of `automl/TabPFN` and writes the response without checking it; the file left that branch in commit `599b786` (2025-01-07). Fix: `env/setup_wsl.sh` now fetches it from commit `ed29080`, which added it, and checks its git blob hash `5463723…` (103,350,223 bytes, from the GitHub contents API). The other seven checks passed on the first run.
+2. **Missing OpenMP runtime, found 2026-12-09.** The Stage 5 upstream unit tests failed for XGBoost, CatBoost and LightGBM with `OSError: libgomp.so.1: cannot open shared object file: No such file or directory`. The WSL Ubuntu 22.04 image did not have the `libgomp1` package. The Stage 3 check above did not catch this: `check_env.py` imported torch before the tree libraries in one process, and `import torch; import lightgbm` succeeds while `import lightgbm` alone fails (checked in the same environment). The experiment runner also imports torch first, so the Stage 5 LightGBM smoke run passed. The torch wheel ships its own copy of the library (`torch/lib/libgomp-a34b3233.so.1`), and this is most likely what made it load; that mechanism is an inference and was not traced further. The upstream tests import the tree models first, which exposed the missing library. Fixes:
+   - The author installed `libgomp1` (12.3.0-1ubuntu1~22.04.3). It is now in the prerequisites above and in `env/setup_wsl.sh`.
+   - `check_env.py` now runs each library check in its own Python process.
+
+   The rerun on 2026-12-09 at 10:55:07 (UTC+08:00) passed all eight checks (`results/raw/env/env-check-2026-12-09.json`, `all_ok: true`). The first report, `env-check.json`, is kept as it was. The LightGBM smoke results before and after the install are identical (see the [Stage 5 record](05-smoke.md)).

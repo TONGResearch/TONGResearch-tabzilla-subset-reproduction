@@ -2,7 +2,7 @@
 # Build the Stage 3 environment inside WSL2 Ubuntu 22.04.
 #
 # Prerequisites, run once by the author (needs the Ubuntu password):
-#   sudo apt-get update && sudo apt-get install -y python3.10-venv git
+#   sudo apt-get update && sudo apt-get install -y python3.10-venv git libgomp1
 #
 # Usage, from the repository root inside WSL:
 #   bash env/setup_wsl.sh

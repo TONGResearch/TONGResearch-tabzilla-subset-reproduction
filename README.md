@@ -9,7 +9,7 @@ Every local result is compared with the authors' published per-fold results unde
 
 ## Current status
 
-Stages 1–6 are done. Stage 7, the formal runs, starts with Batch 1: XGBoost, CatBoost and LightGBM on all 12 tasks. No formal experiment has run yet, so there is no comparison table.
+Stages 1–6 are done, and Batch 1 of Stage 7 has run: XGBoost, CatBoost and LightGBM on all 12 tasks. **30 of these 36 cells are within 2% of the published accuracy.** The neural-network and TabPFN batches are next.
 
 | Stage | Result | Record |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Stages 1–6 are done. Stage 7, the formal runs, starts with Batch 1: XGBoost, C
 | 4. Data | 12 tasks on the official OpenML folds. Each split was checked against the upstream preprocessing and its hash recorded (360 of 360 arrays). | [task manifest](docs/data/task-manifest.md), [split hashes](docs/data/split-hashes.md), [04-data](docs/stages/04-data.md) |
 | 5. Smoke test | Two full LightGBM searches give identical selections and fold metrics, and seed replays match exactly. The upstream unit tests pass, apart from two upstream defects, which are recorded. | [05-smoke](docs/stages/05-smoke.md) |
 | 6. Pilot | 15 of 15 pilot jobs completed with no out-of-memory failure. By the upper-bound estimate, the 60 primary cells need about 23 h, the three tree models about 2.3 h of it. The run plan follows from rules fixed before measurement. | [06-pilot](docs/stages/06-pilot.md) |
+| 7. Batch 1 | 36 cells, all with 10 usable folds and both seed replays. 30 match; 6 are above the threshold and not yet explained. | [07-batch1](docs/stages/07-batch1.md), [comparison table](results/comparison/comparison.md) |
 
 **Comparison method.** The [comparison rule](docs/comparison-rule.md) was committed before any reference value was computed:
 - A cell matches if the local 10-fold mean test accuracy is within 2% (relative) of the published one.
@@ -26,6 +27,22 @@ Stages 1–6 are done. Stage 7, the formal runs, starts with Batch 1: XGBoost, C
 - Every difference above the threshold needs an explanation backed by evidence, or it is reported as unexplained.
 
 The published [reference values](docs/data/reference-values.md) for all 69 cells were then recomputed independently, and the two computations agree.
+
+## First results: Batch 1
+
+Mean test accuracy over the 10 official folds, compared with the published value under the committed rule. Full per-cell values, seed replays and log loss are in the [comparison table](results/comparison/comparison.md).
+
+| Model | Cells | Match | Above threshold | Median absolute relative difference |
+| --- | ---: | ---: | ---: | ---: |
+| XGBoost | 12 | 10 | 2 | 0.42% |
+| CatBoost | 12 | 10 | 2 | 0.54% |
+| LightGBM | 12 | 10 | 2 | 0.89% |
+| All | 36 | 30 | 6 | 0.51% |
+
+- Several cells agree almost exactly. 3896 × LightGBM gives the published mean, and two cells on task 25 differ by 0.0075 percentage points.
+- XGBoost and LightGBM give identical results with training seeds 1 and 2 on every cell. CatBoost depends on the seed, by up to 1.33 percentage points (standard deviation over three seeds).
+- Six cells are above the threshold; the largest difference is −6.49% (10 × XGBoost). A trial-by-trial check against the published rows shows that for 50 × LightGBM the whole difference comes from the tie rule: 299 of 300 trial results are identical, and the published choice among tied trials gives exactly the reference. Two other cells are not explained by ties. ([Stage 7](docs/stages/07-batch1.md))
+- For XGBoost and CatBoost on 6 of the 12 tasks, the published file holds more than one run of the same search, and the reference selects over all of them. Three of the six cells above the threshold are of this kind. The paper does not mention it.
 
 ## Findings so far
 
@@ -39,6 +56,6 @@ Upstream defects and their planned reports are tracked in [upstream notes](docs/
 
 ## Next milestone
 
-1. Run the Stage 6 pilot.
-2. Run Batch 1 (the three tree models on all 12 tasks) and publish the first comparison table here.
-3. Run the neural-network and TabPFN batches.
+1. Batch 2 (MLP) is running.
+2. Run Batch 3 (FT-Transformer) and Batch 4 (TabPFN), as planned in [Stage 6](docs/stages/06-pilot.md#run-plan-for-stage-7).
+3. Write the report and the limitations.

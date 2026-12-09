@@ -1,2 +1,9 @@
 # Shell scripts run inside WSL and must keep LF line endings.
 *.sh text eol=lf
+
+# Python scripts run inside WSL too.
+*.py text eol=lf
+
+# Runs record the SHA-256 of these files, so their bytes must not depend on the checkout platform.
+docs/data/** text eol=lf
+configs/** text eol=lf
